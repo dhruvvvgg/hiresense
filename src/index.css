@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #E2E1DD;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #C8C7C2;
+}
+
+.dark *::-webkit-scrollbar-thumb {
+  background-color: #2E2D2A;
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: #403E3B;
+}
+
+/* Base custom styles */
+body {
+  background-color: #F4F6F8;
+  color: #1C1C1A;
+  font-family: var(--font-sans);
+  margin: 0;
+  overflow-x: hidden;
+  transition: background-color 300ms ease, color 300ms ease;
+  min-height: 100vh;
+}
+
+.dark body {
+  background-color: #121211;
+  color: #F5F4F0;
+}
+
+/* Dithered Grain Noise Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Glass card shadow */
+.ballpark-shadow {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.015);
+}
+
+/* Premium Shining text animation */
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-shine {
+  background: linear-gradient(90deg, #0D9488, #06B6D4, #10B981, #0D9488);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+/* Subtle border glowing pulse */
+@keyframes borderPulse {
+  0%, 100% {
+    border-color: rgba(13, 148, 136, 0.3);
+    box-shadow: 0 0 10px rgba(13, 148, 136, 0.03);
+  }
+  50% {
+    border-color: rgba(13, 148, 136, 0.8);
+    box-shadow: 0 0 20px rgba(13, 148, 136, 0.15);
+  }
+}
+
+.animate-border-pulse {
+  animation: borderPulse 3s infinite ease-in-out;
+}
+
+/* Spotlight Hover Effect */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(13, 148, 136, 0.2),
+    transparent 40%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  z-index: 2;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Ambient Radial Blurs to anchor the page layouts beautifully */
+.ambient-radial-orange {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  left: -200px;
+  top: -100px;
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.04) 0%, rgba(13, 148, 136, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-radial-indigo {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  right: -250px;
+  bottom: 100px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.03) 0%, rgba(16, 185, 129, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html.dark .ambient-radial-orange {
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.02) 0%, rgba(13, 148, 136, 0) 70%);
+}
+
+html.dark .ambient-radial-indigo {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.01) 0%, rgba(16, 185, 129, 0) 70%);
+}
+
+/* Shimmer Skeleton Animation */
+@keyframes shimmerPulse {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #E2E8F0 25%, #F4F6F8 50%, #E2E8F0 75%);
+  background-size: 200% 100%;
+  animation: shimmerPulse 1.5s infinite linear;
+}
+
+html.dark .animate-shimmer {
+  background: linear-gradient(90deg, #1C1B19 25%, #2E2D2A 50%, #1C1B19 75%);
+  background-size: 200% 100%;
+}
+
+/* Beautiful custom bento card that merges with Clutch look-and-feel */
+.bento-card {
+  background-color: #ffffff;
+  border: 1px solid #E2E1DD;
+  box-shadow: 0 4px 20px rgba(28, 28, 26, 0.02), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.dark .bento-card {
+  background-color: #181816;
+  border: 1px solid #2C2B28;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.02);
+}
+
+/* Tab active state capsule */
+.tab-capsule {
+  box-shadow: 0 2px 8px -1px rgba(28, 28, 26, 0.05);
+}
+.dark .tab-capsule {
+  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.4);
+}

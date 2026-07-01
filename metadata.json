@@ -1,0 +1,6 @@
+{
+  "name": "Signal AI Hiring Portal",
+  "description": "An advanced engineering candidate evaluation and hiring portal with AI trajectory analysis, semantic matching, and deterministic filtering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
